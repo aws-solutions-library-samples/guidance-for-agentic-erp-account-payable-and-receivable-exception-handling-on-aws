@@ -1,0 +1,58 @@
+# AWS SAM build artifacts
+.aws-sam/
+*/.aws-sam/
+**/.aws-sam/
+
+# Virtual environments
+.venv/
+*/.venv/
+**/.venv/
+venv/
+*/venv/
+**/venv/
+env/
+*/env/
+**/env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Temporary test files
+test-event*.json
+test-payload*.json
+response.json

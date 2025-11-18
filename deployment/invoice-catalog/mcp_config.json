@@ -1,0 +1,191 @@
+[
+  {
+    "description": "Get purchase order by PO number",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "po_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "po_number"
+      ],
+      "type": "object"
+    },
+    "name": "get_po"
+  },
+  {
+    "description": "Validate goods receipt against purchase order",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "gr_number": {
+          "type": "string"
+        },
+        "po_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "gr_number",
+        "po_number"
+      ],
+      "type": "object"
+    },
+    "name": "validate"
+  },
+  {
+    "description": "Extract invoice data by invoice number",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "invoice_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "invoice_number"
+      ],
+      "type": "object"
+    },
+    "name": "get_invoice"
+  },
+  {
+    "description": "Get vendor information by vendor ID",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "vendor_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "vendor_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_vendor"
+  },
+  {
+    "description": "Check invoice status by invoice number",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "invoice_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "invoice_number"
+      ],
+      "type": "object"
+    },
+    "name": "check_status"
+  },
+  {
+    "description": "Create exception case for invoice processing",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "exception_type": {
+          "type": "string"
+        },
+        "invoice_number": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "exception_type",
+        "invoice_number",
+        "description"
+      ],
+      "type": "object"
+    },
+    "name": "create_exception"
+  },
+  {
+    "description": "List exceptions filtered by status (OPEN, RESOLVED, ESCALATED, IN_PROGRESS) or all exceptions if no status provided. Defaults to OPEN if no status specified.",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
+    "name": "list_exceptions"
+  },
+  {
+    "description": "Get a specific exception by its exact exception ID (e.g., EXC-20251010021). Returns the exception with full linked context including invoice, PO, GR, and vendor data. Use this when you know the specific exception ID.",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "exception_id": {
+          "type": "string",
+          "description": "The exact exception ID to retrieve (e.g., EXC-20251010021)"
+        }
+      },
+      "required": [
+        "action",
+        "exception_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_exception"
+  },
+  {
+    "description": "Process exception using SOP guidance from Knowledge Base",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "exception_id": {
+          "type": "string"
+        },
+        "action_taken": {
+          "type": "string"
+        },
+        "resolution_notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "exception_id"
+      ],
+      "type": "object"
+    },
+    "name": "process_exception"
+  }
+]

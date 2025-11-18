@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: OAuth SNS Email API
+  description: OAuth-secured REST API for sending email notifications via AWS SNS
+  version: 1.0.0
+  contact:
+    name: Internal Use Only
+  license:
+    name: Internal Use Only
+
+servers:
+  - url: https://<API_GATEWAY_ID>.execute-api.<AWS_REGION>.amazonaws.com/Prod
+    description: Production server
+
+paths:
+  /send-email:
+    post:
+      summary: Send email notification
+      description: Send an email notification via AWS SNS using OAuth 2.0 authentication
+      operationId: sendEmail
+      security:
+        - CognitoOAuth2:
+            - email-api/send
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailRequest'
+            examples:
+              basic:
+                summary: Basic email example
+                value:
+                  subject: "Test Email"
+                  message: "This is a test message from the OAuth SNS Email API"
+      responses:
+        '200':
+          description: Email sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailSuccessResponse'
+              examples:
+                success:
+                  summary: Successful email send
+                  value:
+                    message: "Email sent successfully"
+                    messageId: "abc-123-def-456"
+        '400':
+          description: Invalid request (missing fields, validation errors)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                missing_field:
+                  summary: Missing required field
+                  value:
+                    error: "Missing required field: subject"
+        '401':
+          description: Unauthorized (missing or invalid token)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden (insufficient permissions)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                server_error:
+                  summary: Server error
+                  value:
+                    error: "Failed to send email"
+                    details: "..."
+
+components:
+  securitySchemes:
+    CognitoOAuth2:
+      type: oauth2
+      description: OAuth 2.0 authentication via AWS Cognito
+      flows:
+        clientCredentials:
+          tokenUrl: https://<COGNITO_DOMAIN>.auth.<AWS_REGION>.amazoncognito.com/oauth2/token
+          scopes:
+            email-api/send: Send email notifications
+
+  schemas:
+    EmailRequest:
+      type: object
+      required:
+        - subject
+        - message
+      properties:
+        subject:
+          type: string
+          maxLength: 100
+          description: Email subject line
+          example: "Test Email"
+        message:
+          type: string
+          maxLength: 8192
+          description: Email message content
+          example: "This is a test message from the OAuth SNS Email API"
+
+    EmailSuccessResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Success message
+          example: "Email sent successfully"
+        messageId:
+          type: string
+          description: SNS message ID
+          example: "abc-123-def-456"
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+          example: "Missing required field: subject"
+        details:
+          type: string
+          description: Additional error details (optional)
+          example: "..."
+
+security:
+  - CognitoOAuth2:
+      - email-api/send

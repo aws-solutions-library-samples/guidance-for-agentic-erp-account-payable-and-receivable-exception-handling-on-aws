@@ -1,0 +1,11 @@
+version = 0.1
+
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "oauth-sns-email-api"
+s3_prefix = "oauth-sns-email-api"
+region = "<YOUR_AWS_REGION>"
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "CognitoUserPoolId=<YOUR_USER_POOL_ID> CognitoAppClientId=<YOUR_APP_CLIENT_ID> EmailRecipient=<YOUR_EMAIL>"
+confirm_changeset = true

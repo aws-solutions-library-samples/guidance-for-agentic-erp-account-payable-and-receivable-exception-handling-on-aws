@@ -1,0 +1,9 @@
+aws-opentelemetry-distro>=0.10.0
+bedrock-agentcore
+boto3
+click>=8.0.0
+fastapi==0.115.12
+langfuse==3.2.2
+mcp==1.12.4
+strands-agents
+strands-agents-tools
