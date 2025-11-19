@@ -9,8 +9,8 @@
     - [Authentication Setup](#authentication-setup)
     - [IAM Permissions](#iam-permissions)
   - [Deployment Steps](#deployment-steps)
-      - [Knowledge Base Deployment](#knowledge-base-deployment)
-      - [Infrastructure Deployment](#infrastructure-deployment)
+    - [Knowledge Base Deployment](#knowledge-base-deployment)
+    - [Infrastructure Deployment](#infrastructure-deployment)
   - [Running the Guidance](#running-the-guidance)
   - [Cleanup](#cleanup)
   - [FAQ, known issues, additional considerations, and limitations](#faq-known-issues-additional-considerations-and-limitations)
@@ -27,6 +27,7 @@ This guidance demonstrates how to deploy a comprehensive Procure-to-Pay (P2P) an
 This guidance provides two architectural approaches to meet different organizational needs:
 
 **Strands Agent Architecture** - Ideal for organizations that need:
+
 - Custom conversational AI agents with fine-grained control over agent behavior
 - Flexible integration with existing web applications and custom UIs
 - Direct natural language query processing for invoice exceptions
@@ -34,6 +35,7 @@ This guidance provides two architectural approaches to meet different organizati
 - Custom authentication flows and API integrations
 
 **Quick Suite Architecture** - Best suited for organizations that require:
+
 - Low-code/no-code workflow automation with visual interface
 - Pre-built integration patterns with enterprise SSO (Amazon Cognito)
 - Automated exception resolution recommendations with minimal development
@@ -61,7 +63,6 @@ Below is the architecture model for the P2P system using Quick Suite Agents on A
 Below is the architecture model for the OTC system using Strands Agents on AWS.
 ![OTC - Architecture](assets/otc-strands-architecture.png)
 
-
 ## Cost
 
 _You are responsible for the cost of the AWS services used while running this Guidance._
@@ -69,31 +70,31 @@ _You are responsible for the cost of the AWS services used while running this Gu
 Below is an estimated cost breakdown for processing 100 exception requests per month in the US East (N. Virginia) us-east-1 region with an estimated monthly total of $350.09. Costs calculated using AWS Pricing Calculator methodology. Actual costs will vary based on usage patterns, data volume, and specific configuration choices.
 
 **Scenario:** Monthly processing of 100 invoice exceptions with the following usage patterns:
+
 - 5 agent interactions per exception (500 total interactions)
 - 5 email notifications per exception (500 total emails)
 - 5 AWS Quick Suite Professional accounts + 1 Enterprise account
 - 15 minutes per agent session
 
-| AWS Service | Dimensions | Monthly Cost [USD] |
-| -------------------------------------------- | -------------------------------------------- | ------------------ |
-| AWS Lambda (Invoice Catalog) | 500 requests, 1024 MB memory, 3 sec avg duration | $0.03 |
-| AWS Lambda (OAuth Email Publisher) | 500 requests, 512 MB memory, 1 sec avg duration | $0.01 |
-| Amazon DynamoDB (On-Demand) | 100 GB storage, 1,000 write request units, 2,000 read request units | $25.00 |
-| Amazon SNS | 500 email notifications | $0.00 |
-| Amazon SQS | 500 requests | $0.00 |
-| Amazon Cognito | 700 monthly active users | $0.00 |
-| AWS Bedrock  | Anthropic Claude 3.5 Sonnet - 50 requests per minute  | $12.96 |
-| AWS Bedrock Runtime  | 500 Agent Sessions, 15 minute interactions  | $59.05 |
-| AWS Bedrock Gateway | 500 Agent Sessions, 10 tools, 10 tool invocations per session | $0.15 |
-| AWS Bedrock Memory | 500 Agent Sessions, 15 avg number of turns, 15 minute interactions, 5 GB avg session memory | $4.14 |
-| Amazon Bedrock Knowledge Base | 500 queries, 5M tokens retrieved | $0.50 |
-| Amazon Aurora | db.r8g.large instance, 8 hours a day, 100 GB | $77.69 |
-| Amazon S3 | Standard Tier, 1000 GB storage, 1,000 PUT requests, 5,000 GET requests | $23.01 |
-| Amazon CloudWatch Logs | 10 GB ingested, 10 GB storage (Amazon S3) | $7.55 |
-| Amazon Quick Suite | 5 Professional Accounts | $100.00 |
-| Amazon Quick Suite | 1 Enterprise Account | $40.00 |
-| **Total** | | **$350.09** |
-
+| AWS Service                        | Dimensions                                                                                  | Monthly Cost [USD] |
+| ---------------------------------- | ------------------------------------------------------------------------------------------- | ------------------ |
+| AWS Lambda (Invoice Catalog)       | 500 requests, 1024 MB memory, 3 sec avg duration                                            | $0.03              |
+| AWS Lambda (OAuth Email Publisher) | 500 requests, 512 MB memory, 1 sec avg duration                                             | $0.01              |
+| Amazon DynamoDB (On-Demand)        | 100 GB storage, 1,000 write request units, 2,000 read request units                         | $25.00             |
+| Amazon SNS                         | 500 email notifications                                                                     | $0.00              |
+| Amazon SQS                         | 500 requests                                                                                | $0.00              |
+| Amazon Cognito                     | 700 monthly active users                                                                    | $0.00              |
+| AWS Bedrock                        | Anthropic Claude 3.5 Sonnet - 50 requests per minute                                        | $12.96             |
+| AWS Bedrock Runtime                | 500 Agent Sessions, 15 minute interactions                                                  | $59.05             |
+| AWS Bedrock Gateway                | 500 Agent Sessions, 10 tools, 10 tool invocations per session                               | $0.15              |
+| AWS Bedrock Memory                 | 500 Agent Sessions, 15 avg number of turns, 15 minute interactions, 5 GB avg session memory | $4.14              |
+| Amazon Bedrock Knowledge Base      | 500 queries, 5M tokens retrieved                                                            | $0.50              |
+| Amazon Aurora                      | db.r8g.large instance, 8 hours a day, 100 GB                                                | $77.69             |
+| Amazon S3                          | Standard Tier, 1000 GB storage, 1,000 PUT requests, 5,000 GET requests                      | $23.01             |
+| Amazon CloudWatch Logs             | 10 GB ingested, 10 GB storage (Amazon S3)                                                   | $7.55              |
+| Amazon Quick Suite                 | 5 Professional Accounts                                                                     | $100.00            |
+| Amazon Quick Suite                 | 1 Enterprise Account                                                                        | $40.00             |
+| **Total**                          |                                                                                             | **$350.09**        |
 
 _We recommend creating a [Budget](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) through [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) to help manage costs. Prices are subject to change. For full details, refer to the pricing webpage for each AWS service used in this Guidance._
 
@@ -102,7 +103,7 @@ _We recommend creating a [Budget](https://docs.aws.amazon.com/cost-management/la
 In order to be able to run this guidance you need to have the following:
 
 - [AWS CLI](https://aws.amazon.com/cli/) installed and configured
-- AWS SAM CLI version 1.145.2+ 
+- AWS SAM CLI version 1.145.2+
 - Python 3.12+
 - Docker/Podman
 - UV package manager
@@ -145,7 +146,7 @@ Ensure your AWS account user or role has sufficient permissions to create these 
 
 ### Knowledge Base Deployment
 
-Before deploying the main infrastructure, you must provision an [Amazon Bedrock Knowledge Base](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) to enable user queries to retrieve relevant information from data sources. 
+Before deploying the main infrastructure, you must provision an [Amazon Bedrock Knowledge Base](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) to enable user queries to retrieve relevant information from data sources.
 
 1. **Amazon Aurora PostgreSQL with pgvector**
    - Create an Aurora cluster with PostgreSQL 15.5 or later
@@ -169,39 +170,43 @@ Before deploying the main infrastructure, you must provision an [Amazon Bedrock 
 After provisioning the knowledge base, update the following configuration files with your Knowledge Base ID:
 
 1. **Invoice Catalog Lambda Configuration** (`deployment/invoice-catalog/template.yaml`):
+
    ```yaml
    # Line 35: Update the IAM policy resource ARN
-   Resource: 
-     - 'arn:aws:bedrock:region:accountid:knowledge-base/XXXXXXXXXX'
-   
+   Resource:
+     - "arn:aws:bedrock:region:accountid:knowledge-base/XXXXXXXXXX"
+
    # Line 44: Update the environment variable
    Environment:
      Variables:
-       KNOWLEDGE_BASE_ID: 'XXXXXXXXXX'
+       KNOWLEDGE_BASE_ID: "XXXXXXXXXX"
    ```
+
    Replace `us-east-1` with your deployment region and `XXXXXXXXXX` with your actual Knowledge Base ID.
 
 2. **CloudFormation Outputs** (`deployment/invoice-catalog/template.yaml`):
    ```yaml
    # Line 88: Update the output value
    KnowledgeBaseId:
-     Value: 'XXXXXXXXXX'
+     Value: "XXXXXXXXXX"
    ```
 
 **Finding Your Knowledge Base ID:**
 
 You can retrieve your Knowledge Base ID using the AWS CLI:
+
 ```bash
 aws bedrock-agent list-knowledge-bases --region <region>
 ```
 
 Or from the AWS Console:
+
 - Navigate to Amazon Bedrock > Knowledge bases
 - Select your knowledge base
 - Copy the Knowledge Base ID from the details page
 
-
 ### Infrastructure Deployment
+
 Do not proceed with these steps without first implementing the necessary knowledge base requirements as stated above.
 
 1. **Clone the repository**
@@ -217,7 +222,7 @@ Do not proceed with these steps without first implementing the necessary knowled
    cd deployment/invoice-catalog
    sam build
    sam deploy --guided
-   
+
    # Seed test data
    python seed_data.py  # Base dataset for testing
    ```
@@ -231,7 +236,7 @@ Do not proceed with these steps without first implementing the necessary knowled
    sam build
    sam deploy --resolve-s3 --capabilities CAPABILITY_IAM \
      --parameter-overrides "CognitoUserPoolId=<YOUR_USER_POOL_ID> CognitoAppClientId=<YOUR_APP_CLIENT_ID> EmailRecipient=<YOUR_EMAIL>"
-   
+
    # Enable X-Ray tracing (post-deployment)
    API_ID=$(aws cloudformation describe-stacks --stack-name oauth-sns-email-api --region us-west-2 --query 'Stacks[0].Outputs[?OutputKey==`ApiId`].OutputValue' --output text)
    aws apigateway update-stage --rest-api-id $API_ID --stage-name Prod --patch-operations '[{"op":"replace","path":"/tracingEnabled","value":"true"}]' --region <YOUR_REGION>
@@ -239,6 +244,7 @@ Do not proceed with these steps without first implementing the necessary knowled
 
 4. **Deploy Strands Agent**
    - Edit etc/environment.sh with your values
+
    ```bash
    cd deployment/strands-agent-procurepay-gw
    make infrastructure
@@ -250,6 +256,7 @@ Do not proceed with these steps without first implementing the necessary knowled
    Apply Amazon S3 bucket policy for Amazon QuickSight access
    - Replace YOUR_BUCKET_NAME in quicksight-bucket-policy.json
    - Apply policy to your S3 bucket via AWS Console or CLI
+
    ```bash
 
    aws s3api put-bucket-policy --bucket YOUR_BUCKET_NAME --policy file://quicksight-bucket-policy.json
@@ -282,11 +289,13 @@ The system supports the following invoice processing capabilities:
 ### Authentication Flows
 
 **1. IAM Authentication (AgentCore)**
+
 ```bash
 make agentcore.invoke
 ```
 
 **2. JWT Bearer Token (OAuth)**
+
 ```bash
 # Get token from Cognito
 curl -X POST "https://<YOUR_COGNITO_DOMAIN>.auth.<YOUR_AWS_REGION>.amazoncognito.com/oauth2/token" \
@@ -312,6 +321,7 @@ python seed_data.py
 ```
 
 This script generates comprehensive P2P test data including:
+
 - 10 vendors with contact information and payment terms
 - 15 purchase orders with line-item details
 - 12 goods receipts linked to POs for 3-way matching
@@ -321,6 +331,7 @@ This script generates comprehensive P2P test data including:
 The seed data script is located at `deployment/invoice-catalog/seed_data.py` and includes detailed documentation about the data structure and exception scenarios. All test data is written to the DynamoDB table specified in your SAM deployment (default: `ProcureToPayTable`).
 
 **Invoice Catalog**
+
 ```bash
 cd deployment/invoice-catalog
 python tests/test_integration.py
@@ -328,6 +339,7 @@ python tests/test_lambda.py
 ```
 
 **OAuth Email API**
+
 ```bash
 cd deployment/oauth-sns-email-api
 ./test-api.sh
@@ -336,6 +348,7 @@ python test-api.py --api-endpoint <endpoint> --token-endpoint <token-endpoint> -
 ```
 
 **Strands Agent**
+
 ```bash
 cd deployment/strands-agent-procurepay-gw
 make local.test
@@ -346,6 +359,7 @@ make local.test
 To clean up your deployment and remove all provisioned resources:
 
 1. **Delete Strands Agent**
+
    ```bash
    cd deployment/strands-agent-procurepay-gw
    make agentcore.delete
@@ -353,12 +367,14 @@ To clean up your deployment and remove all provisioned resources:
    ```
 
 2. **Delete OAuth Email API**
+
    ```bash
    cd deployment/oauth-sns-email-api
    sam delete --stack-name oauth-sns-email-api
    ```
 
 3. **Delete Invoice Catalog Service**
+
    ```bash
    cd deployment/invoice-catalog
    sam delete --stack-name <your-stack-name>
@@ -393,6 +409,7 @@ The `seed_data.py` script (located at `deployment/invoice-catalog/seed_data.py`)
 To enhance data protection and prevent sensitive customer information from being exposed in agent interactions, you can integrate [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) into your architecture. Guardrails provide content filtering, PII detection and redaction, and topic-based controls to ensure your agentic workflows handle customer data responsibly.
 
 Both the Strands and Amazon Quick Suite agent architectures can be configured to use Guardrails by:
+
 - Defining content filters to block harmful or inappropriate responses
 - Enabling PII detection to automatically redact sensitive information like credit card numbers, SSNs, and email addresses
 - Setting up denied topics to prevent the agent from discussing restricted subjects
@@ -401,11 +418,13 @@ Both the Strands and Amazon Quick Suite agent architectures can be configured to
 ### Monitoring
 
 **CloudWatch Logs:**
+
 - Lambda Functions: `/aws/lambda/ProcureToPayFunction`, `/aws/lambda/oauth-email-publisher`
 - AgentCore Runtime: `/aws/bedrock-agentcore/runtimes/*`
 - API Gateway: `/aws/apigateway/<API_GATEWAY_ID>` (with 14-day retention)
 
 **Key Metrics:**
+
 - Lambda invocations, errors, duration, concurrent executions
 - API Gateway requests, latency, 4xx/5xx errors, cache hit/miss
 - SNS publish success/failure, delivery attempts
@@ -428,3 +447,5 @@ This library is licensed under the MIT-0 License. See the LICENSE file.
 
 ## Authors
 
+- Neel Mitra
+- Shashi Kiran
