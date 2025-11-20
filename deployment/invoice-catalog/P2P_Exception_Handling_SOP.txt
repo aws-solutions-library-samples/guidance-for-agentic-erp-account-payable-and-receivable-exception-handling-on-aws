@@ -1,0 +1,421 @@
+PROCURE-TO-PAY EXCEPTION HANDLING STANDARD OPERATING PROCEDURE
+
+Document Information
+- Document ID: SOP-P2P-001
+- Version: 1.0
+- Effective Date: September 19, 2025
+- Review Date: March 19, 2026
+- Owner: Finance Operations Team
+
+PURPOSE
+This Standard Operating Procedure (SOP) defines the systematic approach for handling exceptions in the Procure-to-Pay (P2P) process to ensure timely resolution, compliance, and operational efficiency.
+
+SCOPE
+This SOP applies to all P2P exceptions including but not limited to:
+- Price Variance
+- Quantity Discrepancy
+- Duplicate Invoice
+- Missing Purchase Order
+- Vendor Not In System
+- Approval Required
+
+EXCEPTION TYPES AND PROCESSING GUIDELINES
+
+1. PRICE_VARIANCE
+Definition: Invoice amount differs from Purchase Order or contracted rates.
+
+Processing Steps:
+1. Initial Assessment (Within 2 hours)
+   - Compare invoice amount with PO amount
+   - Check for approved change orders
+   - Verify currency conversion rates if applicable
+   - Document variance percentage
+
+2. Threshold Analysis
+   - Variance ≤ 5%: Auto-approve if within tolerance
+   - Variance 5-15%: Require department approval
+   - Variance >15%: Escalate to procurement team
+
+3. Resolution Actions
+   - Contact vendor for clarification
+   - Request supporting documentation
+   - Obtain necessary approvals
+   - Update PO if legitimate change
+   - Process payment or reject invoice
+
+Recommended Actions:
+- Email vendor, check price on vendor's website
+  * Template: "We are reviewing invoice [INV-NUMBER] for PO [PO-NUMBER] and notice a 
+    price discrepancy. Our PO shows $[PO-AMOUNT] but your invoice shows $[INV-AMOUNT], 
+    a difference of [VARIANCE]%. Please verify the correct price by checking your 
+    current pricing on your website or price list. If there was an approved price 
+    change, please provide supporting documentation (updated quote, price list, or 
+    change order approval)."
+  * Request explanation for the price difference
+  * Ask for supporting documentation: current price lists, contracts, or quotes
+  * Verify if there was a recent price increase notification
+  * Check vendor's website pricing if publicly available
+  * Request invoice correction if pricing error confirmed
+
+- Check qty on goods receipt
+  * Verify that quantity received matches PO quantity exactly
+  * Confirm unit of measure is consistent across PO, GR, and invoice (each, box, case, dozen, etc.)
+  * Calculate if the apparent price variance is actually due to quantity differences
+  * Example: PO for 10 boxes @ $100 = $1,000, but GR shows 12 boxes received
+  * Review goods receipt notes for any quantity adjustments or overages
+  * Check for partial deliveries that might affect unit pricing
+  * Verify if volume discounts or tiered pricing applies based on actual quantity
+  * Cross-reference packing slips with goods receipt documentation
+
+Approval Matrix:
+- Up to $500 variance: Department Manager
+- $500-$2,000 variance: Finance Manager
+- >$2,000 variance: CFO approval required
+
+2. QUANTITY_DISCREPANCY
+Definition: Invoice quantity differs from goods receipt or PO quantity.
+
+Processing Steps:
+1. Quantity Verification (Within 1 hour)
+   - Cross-reference invoice, PO, and goods receipt
+   - Check for partial deliveries
+   - Verify unit of measure consistency
+   - Review delivery documentation
+
+2. Discrepancy Analysis
+   - Under-delivery: Adjust invoice or request remaining items
+   - Over-delivery: Verify if goods were received and accepted
+   - Billing error: Request corrected invoice
+
+3. Resolution Timeline
+   - Minor discrepancies (<10%): Resolve within 2 business days
+   - Major discrepancies (>10%): Resolve within 5 business days
+
+Recommended Actions:
+- Email vendor, email warehouse
+  * Vendor Template: "We are reviewing invoice [INV-NUMBER] for PO [PO-NUMBER] and have 
+    identified a quantity discrepancy. Your invoice shows a quantity of [INV-QTY] 
+    [UNIT], but our goods receipt [GR-NUMBER] dated [GR-DATE] shows [GR-QTY] [UNIT] 
+    received. Please verify the correct quantity shipped and provide supporting 
+    delivery documentation (packing slip, bill of lading, delivery receipt). If there 
+    were multiple shipments, please clarify which delivery this invoice covers."
+  
+  * Warehouse Template: "Please verify the received quantity for PO [PO-NUMBER], 
+    Goods Receipt [GR-NUMBER] dated [GR-DATE]. The vendor's invoice [INV-NUMBER] shows 
+    [INV-QTY] [UNIT] but our GR shows [GR-QTY] [UNIT]. Please confirm:
+    1. The actual quantity received and inspected
+    2. Whether there were any damaged or rejected items
+    3. If there were multiple deliveries for this PO
+    4. The condition and accuracy of the packing slip
+    Please provide photos or documentation if available."
+  
+  * Request packing slips, delivery receipts, and carrier documentation
+  * Check for multiple partial deliveries against the same PO
+  * Verify if this is a partial shipment with more deliveries expected
+  * Confirm unit of measure consistency (cases vs. individual units)
+  * Review for any returns or rejections that might explain the difference
+  * Check if warehouse receiving process was followed correctly
+
+3. DUPLICATE_INVOICE
+Definition: Multiple invoices received for the same goods/services.
+
+Processing Steps:
+1. Duplicate Detection (Immediate)
+   - Check invoice number, date, amount, and PO reference
+   - Verify payment history
+   - Confirm with vendor if unclear
+
+2. Resolution Actions
+   - Reject duplicate invoice
+   - Notify vendor of duplicate submission
+   - Update vendor master data if systemic issue
+   - Process original invoice if not yet paid
+
+Prevention: Implement vendor training on proper invoicing procedures.
+
+4. MISSING_PO
+Definition: Invoice received without corresponding Purchase Order.
+
+Processing Steps:
+1. PO Verification (Within 2 hours)
+   - Search for PO using vendor, amount, description
+   - Check for emergency purchases
+   - Verify if goods/services were received
+   - Contact requesting department
+
+2. Authorization Check
+   - Confirm if purchase was pre-approved
+   - Verify budget availability
+   - Obtain retroactive PO if legitimate
+   - Check delegation of authority
+
+3. Resolution Path
+   - Create retroactive PO if authorized
+   - Reject invoice if unauthorized
+   - Implement process improvements to prevent recurrence
+
+Recommended Actions:
+- Search ERP for PO to same PO with same $$ & Qty
+  * Use vendor ID, invoice amount, and item description as search criteria
+  * Check for POs in draft, pending approval, or recently created status
+  * Verify item descriptions and quantities match invoice line items
+  * Search within +/- 10% of invoice amount to account for minor variances
+  * Check date range: 30 days before and after invoice date
+
+- Email buyer requesting PO number
+  * Template: "We received invoice [INV-NUMBER] from [VENDOR-NAME] dated [INVOICE-DATE] 
+    for $[AMOUNT]. Please provide the corresponding PO number or confirm if this was an 
+    authorized emergency purchase. Invoice description: [DESCRIPTION]."
+  * Include invoice copy as PDF attachment
+  * CC the buyer's manager for visibility
+  * Set 2-business-day response deadline
+  * Follow up if no response within 24 hours
+
+- Email vendor advising invoice will not be paid without PO and ask for PO number
+  * Template: "Thank you for your invoice [INV-NUMBER]. Our records show this invoice 
+    does not reference a valid Purchase Order number. Per our company policy, all 
+    invoices must be supported by an approved PO. Please provide the PO number 
+    associated with this purchase, or contact [BUYER-NAME] at [BUYER-EMAIL] to obtain 
+    one. Payment will be processed once we receive the PO number."
+  * Explain company policy requires PO for all purchases over $[THRESHOLD]
+  * Offer to assist with PO creation process if this was a legitimate purchase
+  * Provide procurement contact information for vendor questions
+  * Set clear expectations: invoice on hold until PO is provided
+
+Threshold: Purchases >$1,000 without PO require CFO approval.
+
+5. VENDOR_NOT_IN_SYSTEM
+Definition: Invoice received from vendor not registered in ERP system.
+
+Processing Steps:
+1. Vendor Verification (Within 2 hours)
+   - Search vendor master by name, tax ID, and contact information
+   - Check for similar vendor names (typos, abbreviations)
+   - Verify if vendor registration is in progress
+   - Confirm if this is a legitimate new vendor
+
+2. Authorization Check
+   - Verify if purchase was pre-approved
+   - Confirm buyer authorization for new vendor
+   - Check if vendor meets company requirements
+   - Review vendor onboarding status
+
+3. Resolution Path
+   - Initiate vendor registration if legitimate
+   - Hold invoice pending vendor setup
+   - Reject invoice if unauthorized vendor
+   - Fast-track registration for critical vendors
+
+Approval Matrix:
+- New vendor <$5,000: Procurement Manager
+- New vendor $5,000-$25,000: Director of Procurement
+- New vendor >$25,000: CFO approval required
+
+Timeline:
+- Vendor registration: 5-10 business days
+- Invoice processing after registration: 2-3 business days
+- Total resolution time: 7-13 business days
+
+Recommended Actions:
+- Email vendor
+  * Template: "Thank you for your invoice [INV-NUMBER] dated [INVOICE-DATE]. We are 
+    unable to process payment at this time because [VENDOR-NAME] is not yet registered 
+    in our vendor management system. To complete your vendor registration and enable 
+    payment processing, please complete the following steps:
+    
+    1. Access our vendor registration portal at [VENDOR-PORTAL-URL]
+    2. Complete the vendor registration form with your company information
+    3. Submit the following required documents:
+       - W-9 form (for US vendors) or W-8 form (for international vendors)
+       - Certificate of Insurance (if applicable)
+       - Banking information for ACH/wire transfer payments
+       - Business license or incorporation documents
+       - Tax identification number (EIN or SSN)
+    
+    Once your registration is complete and approved (typically 5-10 business days), 
+    we will process your invoice for payment. If you have questions or need assistance 
+    with the registration process, please contact our Procurement Team at 
+    [PROCUREMENT-EMAIL] or [PROCUREMENT-PHONE].
+    
+    Your invoice will be held in pending status until vendor setup is complete."
+  
+  * Provide clear vendor registration requirements checklist:
+    - Federal Tax ID / EIN (required)
+    - W-9 or W-8 form (required)
+    - Banking information for ACH payments (required)
+    - Certificate of Insurance with minimum coverage amounts (if applicable)
+    - Business licenses or permits (if applicable)
+    - References from other customers (optional but helpful)
+    - Diversity certifications (if applicable)
+  
+  * Set clear expectations for registration timeline:
+    - Document submission: 1-2 business days
+    - Procurement review: 2-3 business days
+    - Compliance verification: 2-3 business days
+    - System setup: 1-2 business days
+    - Total: 5-10 business days
+  
+  * Offer assistance with registration process:
+    - Provide dedicated procurement contact person
+    - Offer to answer questions via phone or email
+    - Provide registration portal user guide if available
+    - Expedite process for critical/urgent vendors
+  
+  * Hold invoice in pending status until vendor setup complete:
+    - Create placeholder record for tracking
+    - Link invoice to pending vendor registration
+    - Set reminder to process invoice once vendor is active
+    - Notify requester of delay and expected timeline
+
+6. APPROVAL_REQUIRED
+Definition: Invoice requires additional approval due to amount, vendor, or policy requirements.
+
+Processing Steps:
+1. Approval Routing (Within 1 hour)
+   - Identify required approver based on amount and type
+   - Route to appropriate authority
+   - Set reminder notifications
+   - Track approval status
+
+2. Approval Matrix
+   - $0-$5,000: Department Manager
+   - $5,001-$25,000: Director
+   - $25,001-$100,000: VP
+   - >$100,000: CFO
+
+3. Escalation Timeline
+   - No response in 2 business days: Send reminder
+   - No response in 5 business days: Escalate to next level
+   - Critical invoices: Same-day approval required
+
+GENERAL PROCESSING GUIDELINES
+
+Priority Levels
+- CRITICAL: Safety, compliance, or business-critical issues (4-hour resolution)
+- HIGH: Significant financial impact >$10,000 (24-hour resolution)
+- MEDIUM: Standard exceptions (48-hour resolution)
+- LOW: Minor discrepancies <$1,000 (5-day resolution)
+
+Communication Requirements
+- All exception communications must be documented
+- Vendor communications within 24 hours of exception creation
+- Status updates to stakeholders every 48 hours for open exceptions
+- Final resolution documentation required
+
+Documentation Standards
+- Exception ID and timestamp
+- Detailed description of issue
+- Supporting documentation attached
+- Resolution steps taken
+- Final outcome and approval
+- Lessons learned for process improvement
+
+Performance Metrics
+- Exception resolution time by type and priority
+- First-time resolution rate
+- Vendor performance on exception frequency
+- Cost impact of exceptions
+- Process improvement opportunities
+
+ROLES AND RESPONSIBILITIES
+
+Finance Team
+- Initial exception triage and assessment
+- Vendor communication and follow-up
+- Documentation and record keeping
+- Payment processing upon resolution
+
+Procurement Team
+- Vendor relationship management
+- Contract and PO clarifications
+- Process improvement initiatives
+- Vendor performance monitoring
+- Vendor registration and onboarding
+
+Department Managers
+- Budget and authorization verification
+- Business justification for exceptions
+- Approval within delegated authority
+- Process compliance monitoring
+
+TECHNOLOGY INTEGRATION
+
+System Requirements
+- Exception tracking in P2P system
+- Automated workflow routing
+- Document management integration
+- Reporting and analytics capabilities
+
+Automation Opportunities
+- Auto-approval for low-value, low-risk exceptions
+- Automated vendor notifications
+- Escalation reminders and routing
+- Performance reporting and dashboards
+
+CONTINUOUS IMPROVEMENT
+
+Monthly Review Process
+- Exception volume and trend analysis
+- Root cause identification
+- Process optimization opportunities
+- Vendor performance assessment
+- Training needs identification
+
+Quarterly Business Review
+- SOP effectiveness assessment
+- Policy updates and revisions
+- Technology enhancement planning
+- Stakeholder feedback incorporation
+
+COMPLIANCE AND AUDIT
+
+Record Retention
+- Exception records retained for 7 years
+- Supporting documentation archived
+- Audit trail maintained for all actions
+- Regular backup and recovery testing
+
+Internal Controls
+- Segregation of duties maintained
+- Approval limits enforced
+- Regular process audits conducted
+- Control testing and validation
+
+TRAINING AND SUPPORT
+
+Initial Training
+- New employee orientation on P2P exceptions
+- Role-specific training modules
+- System training and certification
+- Policy and procedure familiarization
+
+Ongoing Support
+- Regular refresher training
+- Process updates communication
+- Help desk and support resources
+- Best practice sharing sessions
+
+EMERGENCY PROCEDURES
+
+Critical Exception Handling
+- Immediate escalation to Finance Manager
+- Same-day resolution target
+- Executive notification if required
+- Post-incident review and documentation
+
+System Outage Procedures
+- Manual processing protocols
+- Alternative communication methods
+- Data backup and recovery
+- Business continuity planning
+
+Document Control:
+- Last Updated: September 19, 2025
+- Next Review: March 19, 2026
+- Approved By: CFO
+- Distribution: All P2P Team Members
+
+Contact Information:
+- Finance Operations: finance-ops@company.com
+- Procurement Team: procurement@company.com
+- Help Desk: p2p-support@company.com

@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 'Procure-to-Pay Lambda function with DynamoDB - SAM template with security enhancements (AWS Solution ID: SO9658)'
+
+Resources:
+  # Dead Letter Queue for Lambda
+  LambdaDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: procuretopay-lambda-dlq
+      KmsMasterKeyId: alias/aws/sqs
+
+  # Lambda Function (SAM)
+  ProcureToPayFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: ProcureToPayFunction
+      CodeUri: .
+      Handler: lambda_handler.lambda_handler
+      Runtime: python3.13
+      Timeout: 60
+      MemorySize: 512
+      DeadLetterQueue:
+        Type: SQS
+        TargetArn: !GetAtt LambdaDLQ.Arn
+      # Lambda environment variables use AWS managed encryption by default
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ProcureToPayTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:Retrieve
+              Resource: 
+                - 'arn:aws:bedrock:<replace with Region>:*:knowledge-base/<replace with KB ID>'
+        - Statement:
+            - Effect: Allow
+              Action:
+                - sqs:SendMessage
+              Resource: !GetAtt LambdaDLQ.Arn
+      Environment:
+        Variables:
+          DYNAMODB_TABLE: !Ref ProcureToPayTable
+          KNOWLEDGE_BASE_ID: '<replace with KB ID>'
+
+  # DynamoDB Table
+  ProcureToPayTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ProcureToPayTable
+      AttributeDefinitions:
+        - AttributeName: transaction_id
+          AttributeType: S
+        - AttributeName: transaction_type
+          AttributeType: S
+      KeySchema:
+        - AttributeName: transaction_id
+          KeyType: HASH
+        - AttributeName: transaction_type
+          KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+        # Uses AWS managed key alias/aws/dynamodb by default
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+Outputs:
+  ProcureToPayFunction:
+    Description: Lambda function name
+    Value: !Ref ProcureToPayFunction
+
+  ProcureToPayFunctionArn:
+    Description: Lambda function ARN
+    Value: !GetAtt ProcureToPayFunction.Arn
+
+  ProcureToPayTable:
+    Description: DynamoDB table name
+    Value: !Ref ProcureToPayTable
+
+  ProcureToPayTableArn:
+    Description: DynamoDB table ARN
+    Value: !GetAtt ProcureToPayTable.Arn
+
+  KnowledgeBaseId:
+    Description: Bedrock Knowledge Base ID
+    Value: '<replace with KB ID>'
+
+  LambdaDLQ:
+    Description: Lambda Dead Letter Queue ARN
+    Value: !GetAtt LambdaDLQ.Arn
+
+  SecurityFeatures:
+    Description: Security features implemented
+    Value: "Lambda: DLQ, AWS Managed KMS; DynamoDB: Point-in-time Recovery, AWS Managed KMS Encryption"

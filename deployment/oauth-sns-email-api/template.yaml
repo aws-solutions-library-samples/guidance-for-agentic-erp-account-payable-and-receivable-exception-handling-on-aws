@@ -1,0 +1,130 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 'OAuth-secured REST API for sending email notifications via SNS (AWS Solution ID: SO9658)'
+
+Parameters:
+  CognitoUserPoolId:
+    Type: String
+    Description: Existing Cognito User Pool ID for OAuth authentication
+  
+  CognitoAppClientId:
+    Type: String
+    Description: Existing Cognito App Client ID
+  
+  EmailRecipient:
+    Type: String
+    Description: Email address to receive notifications
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 128
+    Runtime: python3.12
+
+Resources:
+  # SNS Topic with encryption
+  EmailNotificationTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: oauth-email-notifications
+      DisplayName: OAuth Email Notifications
+      KmsMasterKeyId: alias/aws/sns
+      Subscription:
+        - Endpoint: !Ref EmailRecipient
+          Protocol: email
+  
+  # Dead Letter Queue for Lambda
+  EmailDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: oauth-email-dlq
+      KmsMasterKeyId: alias/aws/sqs
+  
+  # Lambda function with security improvements
+  EmailPublisherFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: oauth-email-publisher
+      CodeUri: src/
+      Handler: index.lambda_handler
+      Runtime: python3.12
+      Timeout: 30
+      MemorySize: 128
+      DeadLetterQueue:
+        Type: SQS
+        TargetArn: !GetAtt EmailDLQ.Arn
+      Environment:
+        Variables:
+          SNS_TOPIC_ARN: !Ref EmailNotificationTopic
+      Policies:
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt EmailNotificationTopic.TopicName
+      Events:
+        EmailApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref EmailApi
+            Path: /send-email
+            Method: POST
+            Auth:
+              Authorizer: CognitoAuthorizer
+  
+  # API Gateway with logging and caching
+  EmailApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: oauth-email-api
+      StageName: Prod
+      AccessLogSetting:
+        DestinationArn: !GetAtt ApiGatewayLogGroup.Arn
+        Format: '$context.requestId $context.status $context.error.message $context.error.messageString'
+      CacheClusterEnabled: true
+      CacheClusterSize: '0.5'
+      Cors:
+        AllowOrigin: "'*'"
+        AllowHeaders: "'Content-Type,Authorization'"
+        AllowMethods: "'POST,OPTIONS'"
+      Auth:
+        Authorizers:
+          CognitoAuthorizer:
+            UserPoolArn: !Sub 'arn:aws:cognito-idp:${AWS::Region}:${AWS::AccountId}:userpool/${CognitoUserPoolId}'
+            Identity:
+              Header: Authorization
+            AuthorizationScopes:
+              - email-api/send
+
+  # CloudWatch Log Group for API Gateway
+  ApiGatewayLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/apigateway/${EmailApi}'
+      RetentionInDays: 14
+
+Outputs:
+  ApiEndpoint:
+    Description: API Gateway endpoint URL
+    Value: !Sub 'https://${EmailApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/send-email'
+  
+  ApiId:
+    Description: API Gateway ID
+    Value: !Ref EmailApi
+  
+  ApiStageName:
+    Description: API Gateway stage name
+    Value: Prod
+  
+  SNSTopicArn:
+    Description: ARN of the SNS topic
+    Value: !Ref EmailNotificationTopic
+  
+  CognitoUserPoolId:
+    Description: Cognito User Pool ID (existing)
+    Value: !Ref CognitoUserPoolId
+  
+  CognitoAppClientId:
+    Description: Cognito App Client ID (existing)
+    Value: !Ref CognitoAppClientId
+  
+  LambdaFunctionArn:
+    Description: Lambda function ARN
+    Value: !GetAtt EmailPublisherFunction.Arn
